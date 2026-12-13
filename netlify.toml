@@ -5,7 +5,5 @@
 [build.environment]
   NODE_VERSION = "20"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all redirect: this is a static single page. Unknown URLs get Next's
+# exported 404.html with a real 404 status instead of the homepage with a 200.

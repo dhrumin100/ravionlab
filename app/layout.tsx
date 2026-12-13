@@ -1,43 +1,44 @@
-import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import { site } from '@/lib/site';
+import './globals.css';
 
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
-
-import { Inter, Arimo as V0_Font_Arimo, Geist_Mono as V0_Font_Geist_Mono } from 'next/font/google'
-
-// Initialize fonts
-const _arimo = V0_Font_Arimo({ subsets: ['latin'], weight: ["400","500","600","700"] })
-const _geistMono = V0_Font_Geist_Mono({ subsets: ['latin'], weight: ["100","200","300","400","500","600","700","800","900"] })
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-})
+/* Self-hosted at build time. globals.css reads them as --font-geist / --font-geist-mono. */
+const geist = Geist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-geist', display: 'swap' });
+/* Geist Mono has no arrow glyph (→). adjustFontFallback: false drops the Arial-based
+   fallback face Next adds, so the arrow comes from the system monospace font, as in the HTML. */
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
-  title: "Ravion Lab | Agentic AI Innovation Studio",
-  description:
-    "Building autonomous, adaptive AI systems for creators, businesses, and research teams. The Intelligence Layer of Your Enterprise.",
-  keywords: ["AI", "Agentic AI", "Machine Learning", "Autonomous Systems", "Innovation"],
-    generator: 'v0.app'
-}
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: { card: 'summary', title: site.title, description: site.description },
+};
 
-export const viewport = {
-  themeColor: "#030305",
-}
+export const viewport: Viewport = {
+  themeColor: '#0B0C10',
+  colorScheme: 'dark',
+};
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.variable} font-sans antialiased`}>
-        {children}
-        <Analytics />
-      </body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
     </html>
-  )
+  );
 }
