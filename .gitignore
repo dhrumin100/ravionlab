@@ -42,3 +42,6 @@ next-env.d.ts
 # Lock files (keep package-lock.json, ignore others)
 pnpm-lock.yaml
 yarn.lock
+
+# Local Claude Code config (preview launch paths)
+.claude/
