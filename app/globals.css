@@ -221,6 +221,30 @@ section{scroll-margin-top:var(--head-h)}
 .cta > .box{padding-block:clamp(64px, 9vw, 120px)}
 .cta h2{font-size:clamp(34px, 1.2rem + 3vw, 60px);line-height:1.02;letter-spacing:-.045em;font-weight:600;text-wrap:balance;max-width:14em}
 .cta .sub{color:var(--ink-2);font-size:var(--t-lead);margin-top:var(--s5);max-width:36em}
+.cta{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cta .alt{color:var(--muted);font-size:var(--t-small);margin-top:var(--s6)}
+.mail{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:4px;overflow-wrap:anywhere}
+.mail:hover{text-decoration-color:var(--ink)}
+#book{scroll-margin-top:var(--head-h)}
+@media (max-width:1023px){
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .cta > .box{padding-block:clamp(48px, 8vw, 72px)}
+}
+
+/* booking form */
+.form{display:grid;gap:var(--s5)}
+.f-field{display:grid;gap:var(--s2)}
+.f-field label{font-size:var(--t-small);line-height:1.4;font-weight:500;color:var(--ink)}
+.f-field label span{color:var(--muted);font-weight:400}
+.f-field input,.f-field textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--mark);border-radius:var(--r);background:var(--panel);color:var(--ink);font:400 16px/1.5 var(--sans);transition:border-color var(--d-ui) var(--ease-out)}
+.f-field textarea{display:block;min-height:120px;resize:vertical}
+.f-field input:hover,.f-field textarea:hover{border-color:var(--ink-2)}
+.f-field [aria-invalid="true"]{border-color:var(--signal)}
+.f-err{color:var(--signal);font-size:var(--t-small);line-height:1.5}
+.form .btn{width:100%}
+.f-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-done p{color:var(--ink-2);margin-top:var(--s3)}
+.f-done:focus{outline:none}
 .term{padding:var(--s5) var(--pad);font:400 14px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
 .term b{color:var(--signal);font-weight:400}
 .cursor{display:inline-block;width:8px;height:15px;background:var(--signal);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}

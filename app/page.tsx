@@ -1,7 +1,8 @@
+import AuditForm from '@/components/audit-form';
 import HeroTrace from '@/components/hero-trace';
 import SectionNav from '@/components/section-nav';
 import { AGENTS, CHIPS, EXAMPLE, FACTS, NAV, PROMISES, STAGES, usesAria } from '@/lib/content';
-import { auditMailto, site } from '@/lib/site';
+import { site } from '@/lib/site';
 
 /* The four "uses" squares: process, script, connect, agent (the last one is red). */
 function UsesSquares({ on }: { on: readonly boolean[] }) {
@@ -26,7 +27,7 @@ export default function Home() {
           </a>
           <span className="h-gap" aria-hidden="true" />
           <SectionNav />
-          <div className="h-cta"><a className="btn btn-solid" href="#contact">Book a free audit →</a></div>
+          <div className="h-cta"><a className="btn btn-solid" href="#book">Book a free audit →</a></div>
         </div>
       </header>
 
@@ -42,7 +43,7 @@ export default function Home() {
               connected, or an AI agent, with a person approving what matters.
             </p>
             <div className="ctas">
-              <a className="btn btn-solid" href="#contact">Book a free audit →</a>
+              <a className="btn btn-solid" href="#book">Book a free audit →</a>
               <a className="btn" href="#method">See the method</a>
             </div>
           </div>
@@ -206,11 +207,11 @@ export default function Home() {
               One online session, free. We&apos;ll show you which steps an agent should run, which need a simple fix,
               and which to leave alone.
             </p>
-            <div className="ctas">
-              <a className="btn btn-red" href={auditMailto}>Book a free audit →</a>
-              <a className="btn" href={`mailto:${site.email}`}>{site.email}</a>
-            </div>
+            <p className="alt">
+              Prefer email? <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
           </div>
+          <div className="box" id="book"><AuditForm /></div>
         </section>
         <div className="row">
           <p className="box term" aria-label="ravion at lab: trace workflow yours">
