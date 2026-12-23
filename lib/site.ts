@@ -8,5 +8,3 @@ export const site = {
   description:
     'An engineer follows how work moves between your tools and fixes each step the simplest way that works. Free audit, one online session.',
 } as const;
-
-export const auditMailto = `mailto:${site.email}?subject=Free%20workflow%20audit`;
