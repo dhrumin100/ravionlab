@@ -1,64 +1,68 @@
-# Ravion Lab — marketing site (ravionlab.com)
+# Ravion Lab: marketing site (ravionlab.com)
 
-Single-page site for **Ravion Lab**: an engineer follows how work moves between a client's tools and fixes each step the simplest way (process, script, connection, or an AI agent with a person approving). Free audit, one online session.
+Single-page site for **Ravion Lab**: Dhrumin finds manual busywork in growing operations teams and builds the simplest fix (a script, a connection or an AI agent) on the tools they already use. Goal of the page: get a visitor to book a free 20–30 minute sprint call.
 
-**Design source of truth:** `d:\01Web_dev_workspace\active\experiments\ravion-lab-site\design-versions\ravion-ledger.html` (Version 1 "Ledger", approved by Dhruvin 2026-12-13). This app is a 1:1 port of that file; layout was verified identical at 1440 / 1024 / 768 / 390px (same page height, section offsets, button widths). Change the design there first, then port.
+**Design:** follows the mockup and art direction Dhruvin approved on 2026-12-24: "quiet dark editorial with two warm paper breaks", near-black and burgundy. Earlier versions (Ledger, white and cobalt, quote card in the hero) are rejected. The code here is the source of truth.
 
 ## Stack
 
-- Next.js 16.5 App Router, `output: 'export'` → static HTML in `out/`
-- React 19.3, TypeScript strict (no ignored build errors)
-- Plain CSS in `app/globals.css` (copied from the HTML's `<style>`). **No Tailwind**: the design is a hand-tuned stylesheet; translating it to utilities would only add drift.
-- Fonts: Geist + Geist Mono via `next/font/google` (self-hosted at build). CSS reads them as `--font-geist` / `--font-geist-mono`.
-- Hosting: Netlify (`netlify.toml`: `npm run build`, publish `out/`). No env vars, no backend, no analytics. The booking form uses Netlify Forms.
+- Next.js 16.5 App Router, `output: 'export'`, static HTML in `out/`. React 19.3, TypeScript strict.
+- Plain CSS in `app/globals.css`, no Tailwind. DM Sans, Instrument Serif italic and JetBrains Mono (demo labels), self-hosted by `next/font`.
+- Netlify hosting. Cal.com for booking (popup only). No env vars, backend, cookies or analytics.
 
 ## Commands
 
 ```
 npm install
 npm run dev        # http://localhost:3000
-npm run typecheck  # tsc --noEmit
+npm run typecheck
 npm run build      # static export to out/
 ```
+
+## Deploy path
+
+`dhrumin100/ravionlab` main → pull request into the fork `ravionlab/ravionlab` main → Netlify publishes automatically. The fork does not update itself.
 
 ## Structure
 
 ```
-app/layout.tsx          fonts, metadata (title, description, OG, canonical), <html data-scroll-behavior="smooth">
-app/page.tsx            all sections (server component)
-app/globals.css         design tokens + every component class
-app/robots.ts, sitemap.ts   static (force-static, required for export)
-components/hero-trace.tsx   client: the hero SVG animation (workflow trace)
-components/audit-form.tsx   client: booking form (validation, sending, sent, failed states)
-public/__forms.html         form definition Netlify reads at deploy; field names must match audit-form.tsx
-components/section-nav.tsx  client: header menu, red bar on the section in view
-lib/content.ts          repeated copy: nav, facts, stages, agents table, example, chips, promises
-lib/site.ts             name, url, email, title, description
-lib/motion.ts           clamp/ease helpers + runLoop (pauses off screen, still frame for reduced motion)
+app/page.tsx                 all sections (server component)
+app/privacy/page.tsx         privacy policy; update it if a tracker, booking tool or new form is added
+app/opengraph-image.png      1200x630 link preview (+ .alt.txt)
+components/hero-arc.tsx      client: 3D canvas arc in the hero (see Rules)
+components/demo-video.tsx    client: still image until play; the flagship starts silently in view on large screens
+components/book-button.tsx   client: every booking button; opens the Cal.com popup, code loads on hover or click
+components/demo-tabs.tsx     client: accessible tabs for demos 4 to 7
+components/site-header.tsx   client: sticky frosted bar, mobile menu
+lib/content.ts               repeated copy: demos, FAQ, sample map, promises
+lib/site.ts                  name, email, links, photo, booking link
 ```
 
-Anchors: `#method #agents #guardrails #engineer #contact #book` (`#book` is the form inside `#contact`).
+Anchors: `#demos #how #guardrails #engineer #faq #book`.
 
-## Rules carried from the brief
+## Waiting on Dhruvin (left out of the page until supplied, never shown as placeholders)
 
-- No gradients, glows or blurred blobs. No blue/purple, no orange. Red (`#F0576C` / `#D8344D`) is the only accent; in the hero, red only ever means "agent".
-- No invented results, client logos, testimonials or numbers. The example company is labelled "made up".
-- No founder name on the site; the engineer section stays anonymous. Contact: dhrumin@ravionlab.com.
-- No count of free audits left, nothing implying on-site visits, no company-size range.
-- Every visible line is a box edge; text never crosses a line. Check at 360/390/768/1024/1440.
-- Respect `prefers-reduced-motion` (hero shows its finished still frame).
+- `site.photo`: 4:5 portrait. Until then the quote stands alone; with a photo it overlaps the photo's edge.
+- `site.linkedin`.
+- A starting price for the sprint (FAQ "What does it cost?").
+
+## Rules
+
+- Booking: one button in each place (header, hero, close), and the calendar opens only on click. Dhruvin rejected an always-open calendar and removed the message form on 2026-12-25. He also dropped the word "trace": the free call is the "sprint call", the paid build is the "sprint".
+- No invented results, client logos, testimonials or numbers. Demos carry a "Sample data demo" tag.
+- **Motif:** messy real-world input, then calm structured output, with a human yes. Every new demo scene follows it.
+- Hero: one claim, one sentence, two buttons, then the arc from his mockup. No badge, trust line or section title above the demos (Dhruvin removed them on 2026-12-24). The arc must stay (he asked for it back on 2026-12-24) and must mean something: it is the horizon of a 3D globe (the visitor's business) turning under the lit point. A few parts drift loose on the left, then a clean grid of light builds itself on the right with one low chain of linked points. Keep it sparse: a dense grid with many links was rejected as crowded, and 3D satellites were rejected too. No names on it: document chips ("RFQ PDF") and tool labels ("Email", "Calendar") were rejected because they make the offer look small. It has a pause button and draws one still frame under reduced motion.
+- Order: hero, demos, linen (fit), how, guardrails, linen (engineer + FAQ), close. Hero and demos share one near-black background with no seam. No other light sections, no blue.
+- Demos: one large card, two medium, four behind tabs. Recordings are 60-second silent 1080p MP4s with a WebP still of the same name in `public/demos/`. Copy must match what the recording shows.
+- Dhruvin found the first burgundy too bright: buttons `#9B1C31`, cards `#2A0A12` / `#21090F`, wine band `#1A080E`, small rose text `#D98A96`, serif phrase `#EDB4BD`. Never fill a large area with the button red.
+- One Instrument Serif italic phrase per section heading (`<em>`), never more.
+- No boxes in the linen sections, timeline, or sample map table.
+- Glow only on the horizon and behind the closing section. Grain is `public/grain.png`; an SVG noise filter was far too slow to draw.
+- Green means approved. Amber means a person needs to look.
+- First person ("I"), plain words.
+- Check 360/390/768/1024/1440 and `prefers-reduced-motion`.
 
 ## Gotchas
 
-- **Geist Mono has no "→" glyph.** `adjustFontFallback: false` on Geist_Mono drops Next's Arial-based fallback face, so the arrow comes from the system monospace font as in the HTML. With the default, buttons render a long Arial arrow and are wider.
-- SVG `<text>` can't use `var()` in presentation attributes: hero text uses classes `.tm` / `.ts`, styled in CSS.
-- Metadata routes (`robots.ts`, `sitemap.ts`) need `export const dynamic = 'force-static'` under static export.
-- **Booking form:** Netlify finds forms by reading static HTML at deploy, so form detection must be on in the Netlify dashboard *before* the deploy. The page posts to `/__forms.html`. Adding or renaming a field means editing both files. Local servers don't handle the POST, so real delivery can only be tested on a Netlify deploy.
-
-## Current state (2026-12-23)
-
-- Booking form added in the closing section (name, work email, company optional, work). Tested locally against a stand-in endpoint; real Netlify delivery and email notification not yet confirmed.
-
-- Ported from the approved HTML. Logo intentionally omitted (Dhruvin will supply it): header shows the name "ravion.lab" as text; the engineer avatar cell shows "FDE". No favicon yet.
-- The HTML's "Still frame" review button is not ported (it was a design-review tool, not part of the site).
-- Old v0 "agentic AI studio" code is in git history (commit bb08dc7).
+- Metadata routes need `export const dynamic = 'force-static'` under static export.
+- Background browser tabs freeze transitions and IntersectionObserver. Test the hero drawing in a foreground tab.
