@@ -1,234 +1,223 @@
-import AuditForm from '@/components/audit-form';
-import HeroTrace from '@/components/hero-trace';
-import SectionNav from '@/components/section-nav';
-import { AGENTS, CHIPS, EXAMPLE, FACTS, NAV, PROMISES, STAGES, usesAria } from '@/lib/content';
+import BookButton from '@/components/book-button';
+import DemoTabs from '@/components/demo-tabs';
+import DemoVideo from '@/components/demo-video';
+import HeroArc from '@/components/hero-arc';
+import Icon from '@/components/icon';
+import SiteFooter from '@/components/site-footer';
+import SiteHeader from '@/components/site-header';
+import { FAQ, FIT, FLAGSHIP, MID_DEMOS, MORE_DEMOS, PROMISES, SAMPLE_MAP } from '@/lib/content';
 import { site } from '@/lib/site';
 
-/* The four "uses" squares: process, script, connect, agent (the last one is red). */
-function UsesSquares({ on }: { on: readonly boolean[] }) {
-  return (
-    <>
-      {on.map((v, k) => (
-        <i key={k} className={v ? (k === 3 ? 'on a' : 'on') : undefined} />
-      ))}
-    </>
-  );
-}
+const QUOTE = 'I map the workflow, write the code and stay on it myself.';
+const GUARDS = ['Human approval', 'Read-only first', 'Full action log', 'Instant off switch'];
 
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-
-      <header className="site-head">
-        <div className="sheet hgrid">
-          <a className="h-brand" href="#main" aria-label="Ravion Lab home">
-            <span>ravion<em>.lab</em></span>
-          </a>
-          <span className="h-gap" aria-hidden="true" />
-          <SectionNav />
-          <div className="h-cta"><a className="btn btn-solid" href="#book">Book a free audit →</a></div>
-        </div>
-      </header>
-
-      <main id="main" className="sheet">
-        {/* ===================== HERO ===================== */}
-        <section className="row hero" aria-labelledby="h1">
-          <div className="box copy">
-            <p className="label">Ravion Lab · Applied AI for operations</p>
-            <h1 id="h1">AI agents where they help. <span className="g">Nothing where they don&apos;t.</span></h1>
+      <SiteHeader />
+      <main id="main">
+        <section className="hero dark" aria-labelledby="h-hero">
+          <div className="wrap">
+            <h1 id="h-hero">AI agents where they help. <span>Nothing where they <em>don’t.</em></span></h1>
             <p className="lead">
-              We clear busywork out of growing teams. An engineer joins you online, follows how work moves between your
-              tools, and fixes each step the simplest way that works: a clearer process, a small script, two tools
-              connected, or an AI agent, with a person approving what matters.
+              Your team’s work is scattered across inboxes, chats, spreadsheets and your ERP. I build the systems that
+              connect it and take over the repetitive parts.
             </p>
-            <div className="ctas">
-              <a className="btn btn-solid" href="#book">Book a free audit →</a>
-              <a className="btn" href="#method">See the method</a>
+            <div className="btns">
+              <BookButton className="btn btn-primary">Book a sprint call</BookButton>
+              <a className="btn btn-ghost" href="#demos">See the demos</a>
             </div>
           </div>
-          <HeroTrace />
+          <HeroArc />
         </section>
-        <ul className="row facts" aria-label="At a glance">
-          {FACTS.map((f) => (
-            <li className="box" key={f}><i className="sq" />{f}</li>
-          ))}
-        </ul>
 
-        {/* ===================== 01 METHOD ===================== */}
-        <section className="row split" id="method" aria-labelledby="h-method">
-          <div className="box head">
-            <div className="head-in reveal">
-              <span className="n">01</span>
-              <h2 id="h-method">The method</h2>
-              <p>Four stages. Each one ends with something you keep and a clear point to decide what comes next.</p>
-            </div>
-          </div>
-          <div className="box flush body">
-            <ol className="stages">
-              {STAGES.map((s) => (
-                <li className="stage" key={s.name}>
-                  <div>
-                    <h3>{s.name}</h3>
-                    <p className="s-when label">{s.when}{s.free && <> · <b>Free</b></>}</p>
-                  </div>
-                  <div>
-                    <p className="s-text">{s.text}</p>
-                    <p className="s-keep"><span>You keep</span>{s.keep}</p>
-                  </div>
-                </li>
+        <section className="demos dark" id="demos" aria-labelledby="h-demos">
+          <div className="wrap">
+            <h2 className="sr" id="h-demos">Demos</h2>
+            <div className="shows">
+              <article className="card card-lead">
+                <div>
+                  <DemoVideo demo={FLAGSHIP} auto />
+                  <p className="win-cap"><span>Demo 01, made-up customer</span><span>1 minute, no sound</span></p>
+                </div>
+                <div>
+                  <p className="card-tag">01 Flagship walkthrough</p>
+                  <h3>{FLAGSHIP.title}</h3>
+                  <p>{FLAGSHIP.text}</p>
+                  <dl>
+                    <div><dt>Fix used:</dt><dd>{FLAGSHIP.fix}</dd></div>
+                    <div><dt>Human step:</dt><dd>{FLAGSHIP.human}</dd></div>
+                  </dl>
+                </div>
+              </article>
+              {MID_DEMOS.map((d, i) => (
+                <article className={`card card-${d.id}`} key={d.id}>
+                  <DemoVideo demo={d} />
+                  <h3>0{i + 2} {d.title}</h3>
+                  <p>{d.text}</p>
+                </article>
               ))}
+            </div>
+            <DemoTabs
+              tabs={MORE_DEMOS.map((d, i) => ({
+                id: d.id,
+                label: `0${i + 4} ${d.tab}`,
+                panel: <div className="tab-panel"><DemoVideo demo={d} /><div><h3>{d.title}</h3><p>{d.text}</p></div></div>,
+              }))}
+            />
+          </div>
+        </section>
+
+        <section className="band linen" aria-labelledby="h-fit">
+          <div className="wrap fit">
+            <div>
+              <h2 id="h-fit">Built for teams tired of <em>manual handoffs.</em></h2>
+              <p className="sub">Not a fit if you want a slide deck, a chatbot template or AI hype.</p>
+            </div>
+            <ol className="fit-list">{FIT.map((f) => <li key={f}><p>{f}</p></li>)}</ol>
+          </div>
+        </section>
+
+        <section className="band dark" id="how" aria-labelledby="h-how">
+          <div className="wrap">
+            <div className="intro">
+              <h2 id="h-how">One workflow, working in <em>ten business days.</em></h2>
+              <p className="sub">You can stop after any step and keep the work done so far.</p>
+            </div>
+            <ol className="line">
+              <li>
+                <div className="line-head"><h3>Sprint call</h3><p>Free, 20–30 minutes online</p></div>
+                <i aria-hidden="true" />
+                <div className="line-body">
+                  <p>You share your screen and walk me through one messy workflow.</p>
+                  <p><b>You keep</b> a one-page map with a verdict on every step.</p>
+                </div>
+              </li>
+              <li>
+                <div className="line-head"><h3>Immerse</h3><p>Day 1, fixed scope and price</p></div>
+                <i aria-hidden="true" />
+                <div className="line-body">
+                  <p>I go through real examples with the person who does the job.</p>
+                  <p><b>You get</b> a one-sentence brief, and what counts as a pass.</p>
+                </div>
+              </li>
+              <li>
+                <div className="line-head"><h3>Build</h3><p>To Day 10</p></div>
+                <i aria-hidden="true" />
+                <ol className="ticks-row">
+                  <li><b>Day 5</b><p>A working prototype on your data. You decide: stop or go.</p></li>
+                  <li><b>Day 10</b><p>The finished build in your tools, an action log and a short runbook.</p></li>
+                </ol>
+              </li>
+              <li>
+                <div className="line-head"><h3>Run</h3><p>Monthly, or a full handover</p></div>
+                <i aria-hidden="true" />
+                <div className="line-body">
+                  <p>Keep me on to watch the runs and ship the next workflow.</p>
+                  <p><b>Or take it over</b> with documentation and training.</p>
+                </div>
+              </li>
             </ol>
-          </div>
-        </section>
 
-        {/* ===================== 02 AGENTS ===================== */}
-        <section id="agents" aria-labelledby="h-agents">
-          <div className="row split">
-            <div className="box head">
-              <div className="head-in reveal">
-                <span className="n">02</span>
-                <h2 id="h-agents">Agents, by example</h2>
-                <p>
-                  Examples of what we build and the tools each one works in. Which ones you need depends on what your
-                  audit finds. Most use less AI than you&apos;d expect.
-                </p>
-              </div>
-            </div>
-            <div className="box flush body">
-              <p className="legend label">
-                <span className="uses" aria-hidden="true"><UsesSquares on={[true, true, true, true]} /></span>
-                Process · Script · Connect · Agent
-              </p>
+            <div className="sample">
               <div>
-                <table className="reg">
-                  <caption className="sr">Example agents and automations, with the tools they work in and what each build uses</caption>
-                  <colgroup><col className="c-w" /><col className="c-f" /><col className="c-s" /><col className="c-u" /></colgroup>
-                  <thead>
-                    <tr><th scope="col">Build</th><th scope="col">What it does</th><th scope="col">Works in</th><th scope="col">Uses</th></tr>
-                  </thead>
-                  <tbody>
-                    {AGENTS.map((a) => (
-                      <tr key={a.name}>
-                        <td className="w">{a.name}</td>
-                        <td className="f">{a.does}</td>
-                        <td className="s">{a.tools}</td>
-                        <td className="u">
-                          <span className="uses" role="img" aria-label={usesAria(a.usesLabel)}><UsesSquares on={a.uses} /></span>
-                          <span className="u-txt">{a.usesLabel}</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <h3>What the call gives you</h3>
+                <p>A sample map for the RFQ workflow above. Only one of its five steps needs AI.</p>
               </div>
+              <table className="map-table">
+                <thead><tr><th scope="col">Step today</th><th scope="col">Verdict</th><th scope="col">After the sprint</th></tr></thead>
+                <tbody>
+                  {SAMPLE_MAP.map((r) => (
+                    <tr key={r.step}>
+                      <th scope="row">{r.step}</th>
+                      <td><span className={`verdict v-${r.verdict.split(' ')[0].toLowerCase()}`}>{r.verdict}</span></td>
+                      <td>{r.result}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div className="row split ex-head">
-            <div className="box">
-              <p className="label red">Example</p>
-              <h3 className="ex-title reveal">One problem, through all four stages.</h3>
+        <section className="band wine" id="guardrails" aria-labelledby="h-guard">
+          <div className="wrap">
+            <div className="intro">
+              <h2 id="h-guard">Control stays <em>with your team</em> from day one.</h2>
+              <ul className="guards">{GUARDS.map((g) => <li key={g}><Icon name="check" size={18} />{g}</li>)}</ul>
             </div>
-            <div className="box">
-              <p className="ex-intro">
-                A customer says yes, then waits days for anything to happen. Here is how the method handles it. The
-                company is made up. The problem is common.
+            <div className="promises">
+              {PROMISES.map((p) => <div key={p.icon}><Icon name={p.icon} size={30} /><h3>{p.title}</h3><p>{p.text}</p></div>)}
+            </div>
+            <p className="privacy-line">Your files stay within your project and are never used to train AI models.</p>
+          </div>
+        </section>
+
+        <section className="band linen" id="engineer" aria-labelledby="h-eng">
+          <div className="wrap eng">
+            {site.photo ? (
+              <figure className="eng-figure">
+                <img src={site.photo} alt="Dhrumin Upadhyay" width={960} height={1200} loading="lazy" />
+                <blockquote>{QUOTE}</blockquote>
+              </figure>
+            ) : (
+              <blockquote className="eng-quote">{QUOTE}</blockquote>
+            )}
+            <div className="eng-copy">
+              <h2 id="h-eng">Dhrumin Upadhyay</h2>
+              <p className="role">Founder and forward deployed engineer</p>
+              <p>
+                I&apos;m a software and AI engineer. I look for the plain fix first, because a small script that works
+                every time beats an agent that works most of the time. AI goes in where a step needs reading or judgement.
               </p>
-              <p className="label ex-co">A growing company · New customer onboarding · Onboarding agent</p>
-            </div>
-          </div>
-          <div className="row ex-grid">
-            {EXAMPLE.map((e) => (
-              <div className="box ex-card" key={e.n}>
-                <p className="label"><span>{e.n}</span>{e.stage}</p>
-                <h3>{e.title}</h3>
-                <p>{e.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ===================== 03 GUARDRAILS ===================== */}
-        <section className="row split" id="guardrails" aria-labelledby="h-guard">
-          <div className="box head">
-            <div className="head-in reveal">
-              <span className="n">03</span>
-              <h2 id="h-guard">Guardrails</h2>
-              <p>Your systems, your data, your rules. Control stays with your team from the first day.</p>
-            </div>
-          </div>
-          <div className="box flush body">
-            <div className="guard-row">
-              <ul className="chips">
-                {CHIPS.map((c) => <li key={c}>{c}</li>)}
+              <p>You talk to the person who builds it. There are no account managers and no junior handoffs.</p>
+              <p>
+                The demos above use sample data so you can see how I think before we talk. In a real sprint, you judge a
+                working prototype on your own data by Day 5.
+              </p>
+              <ul className="links">
+                {site.linkedin && <li><a href={site.linkedin}>LinkedIn</a></li>}
+                <li><a href={site.x}>X</a></li>
+                <li><a href={site.github}>GitHub</a></li>
               </ul>
-              <a className="btn" href="#contact">Ask about access →</a>
             </div>
-            <ul className="promises">
-              {PROMISES.map((p) => (
-                <li key={p.title}><h3>{p.title}</h3><p>{p.text}</p></li>
-              ))}
-            </ul>
           </div>
         </section>
 
-        {/* ===================== 04 ENGINEER ===================== */}
-        <section className="row split" id="engineer" aria-labelledby="h-eng">
-          <div className="box head">
-            <div className="head-in reveal">
-              <span className="n">04</span>
-              <h2 id="h-eng">The engineer</h2>
-              <p>One engineer, end to end: from the first trace to the monthly run.</p>
+        <section className="band linen band-join" id="faq" aria-labelledby="h-faq">
+          <div className="wrap faq">
+            <h2 id="h-faq">Questions <em>buyers ask</em></h2>
+            <div>
+              {FAQ.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
             </div>
           </div>
-          <div className="box flush body">
-            <div className="person">
-              <div className="avatar"><span aria-hidden="true">FDE</span></div>
-              <div className="p-txt">
-                <h3>An engineer who follows your work, then works inside it.</h3>
-                <p className="role label">Forward deployed engineer</p>
-                <p>
-                  Forward deployed means the engineer works inside your team, not from a slide deck. One engineer works
-                  alongside your team online, follows how the work actually moves, and builds the agents and automations
-                  inside the tools you already use. The same person traces it, builds it and stays on it. No account
-                  managers, no handoffs.
+        </section>
+
+        <section className="band dark finale" aria-labelledby="h-book">
+          <div className="wrap">
+            <div className="close" id="book">
+              <div>
+                <h2 id="h-book">Show me the workflow your team <em>dreads.</em></h2>
+                <p className="sub">
+                  A free 20–30 minute call. You leave knowing what to automate, what to connect and what to leave
+                  alone, whether we work together or not.
                 </p>
+                <div className="btns"><BookButton className="btn btn-primary">Book a sprint call</BookButton></div>
+                <p className="alt">Prefer email? <a className="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+              </div>
+              <div>
+                <h3>What happens on the call</h3>
+                <ul className="ticks">
+                  <li><Icon name="check" size={20} />You share your screen and run one repetitive workflow.</li>
+                  <li><Icon name="check" size={20} />We mark each step: rule, connect, AI or leave alone.</li>
+                  <li><Icon name="check" size={20} />You get an honest go or no-go, and the next step.</li>
+                </ul>
               </div>
             </div>
           </div>
         </section>
-
-        {/* ===================== CLOSING ===================== */}
-        <section className="row cta" id="contact" aria-labelledby="h-cta">
-          <div className="box">
-            <h2 id="h-cta">Show us the work your team dreads.</h2>
-            <p className="sub">
-              One online session, free. We&apos;ll show you which steps an agent should run, which need a simple fix,
-              and which to leave alone.
-            </p>
-            <p className="alt">
-              Prefer email? <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
-            </p>
-          </div>
-          <div className="box" id="book"><AuditForm /></div>
-        </section>
-        <div className="row">
-          <p className="box term" aria-label="ravion at lab: trace workflow yours">
-            ravion@lab:~$ <b>trace --workflow yours</b> <span className="cursor" aria-hidden="true" />
-          </p>
-        </div>
       </main>
-
-      <footer className="sheet">
-        <div className="row foot label">
-          <p className="box">Ravion Lab · Applied AI, forward deployed</p>
-          <nav className="box" aria-label="Footer">
-            {NAV.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-            <a href={`mailto:${site.email}`}>Email</a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
